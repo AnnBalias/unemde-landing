@@ -3,15 +3,17 @@
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />
     <title>UNEMDE</title>
+    <script src="/locale-redirect.js" is:inline></script>
     <script is:inline>
       (function () {
+        var L = window.unemdeLocale;
         var raw = location.pathname || "/";
         if (raw.length > 1 && /\/+$/.test(raw)) {
           location.replace(raw.replace(/\/+$/, "") || "/");
           return;
         }
 
-        var home = "/ru/private-policy";
+        var home = L.localizedPath("private-policy", ["ru", "kk"], "ru");
         try {
           var saved = (sessionStorage.getItem("unemde-home") || "").replace(/\/+$/, "");
           if (
@@ -23,9 +25,9 @@
           ) {
             home = saved;
           } else if (saved === "/giveaway-rules") {
-            home = "/ru/giveaway-rules";
+            home = L.localizedPath("giveaway-rules", ["ru", "kk", "en"], "ru");
           } else if (saved === "/private-policy") {
-            home = "/ru/private-policy";
+            home = L.localizedPath("private-policy", ["ru", "kk"], "ru");
           }
         } catch (e) {}
 

@@ -2,9 +2,11 @@
   <head>
     <meta charset="UTF-8" />
     <title>UNEMDE</title>
+    <script src="/locale-redirect.js" is:inline></script>
     <script is:inline>
       (function () {
-        var home = "/ru/private-policy";
+        var L = window.unemdeLocale;
+        var home = L.localizedPath("private-policy", ["ru", "kk"], "ru");
         try {
           var saved = (sessionStorage.getItem("unemde-home") || "").replace(/\/+$/, "");
           if (
@@ -16,9 +18,9 @@
           ) {
             home = saved;
           } else if (saved === "/giveaway-rules") {
-            home = "/ru/giveaway-rules";
+            home = L.localizedPath("giveaway-rules", ["ru", "kk", "en"], "ru");
           } else if (saved === "/private-policy") {
-            home = "/ru/private-policy";
+            home = L.localizedPath("private-policy", ["ru", "kk"], "ru");
           }
         } catch (e) {}
         location.replace(home);

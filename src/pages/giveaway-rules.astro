@@ -1,11 +1,12 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0;url=/ru/giveaway-rules" />
-    <link rel="canonical" href="/ru/giveaway-rules" />
     <title>UNEMDE</title>
+    <script src="/locale-redirect.js" is:inline></script>
     <script is:inline>
-      location.replace("/ru/giveaway-rules");
+      location.replace(
+        window.unemdeLocale.localizedPath("giveaway-rules", ["ru", "kk", "en"], "ru")
+      );
     </script>
   </head>
   <body></body>
