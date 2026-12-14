@@ -1,0 +1,177 @@
+---
+import { PRIVACY_POLICY, type PolicyLang } from "../../data/privacy-policy";
+
+export function getStaticPaths() {
+  return (Object.keys(PRIVACY_POLICY) as PolicyLang[]).map((lang) => ({
+    params: { lang },
+  }));
+}
+
+const lang = Astro.params.lang as PolicyLang;
+const doc = PRIVACY_POLICY[lang];
+const langs = Object.keys(PRIVACY_POLICY) as PolicyLang[];
+
+const titles: Record<PolicyLang, string> = {
+  ru: "Политика конфиденциальности — UNEMDE",
+  kk: "Құпиялылық саясаты — UNEMDE",
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titles[lang]}</title>
+    <meta name="description" content="Политика конфиденциальности мобильного приложения Unemde." />
+    <link rel="icon" type="image/png" href="/icon.png?v=2" />
+    <style is:global>
+      body {
+        font-family: sans-serif;
+        max-width: 720px;
+        margin: 1.5em auto;
+        padding: 0 1em 2em;
+        line-height: 1.5;
+        color: #111;
+      }
+      h1 {
+        font-size: 1.5em;
+        margin: 0 0 0.25em;
+      }
+      h2 {
+        font-size: 1.15em;
+        margin: 1.5em 0 0.5em;
+      }
+      p,
+      ul {
+        margin: 0.6em 0;
+      }
+      ul {
+        padding-left: 1.4em;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 0.75em 0;
+        font-size: 0.95em;
+      }
+      th,
+      td {
+        border: 1px solid #999;
+        padding: 0.35em 0.5em;
+        text-align: left;
+        vertical-align: top;
+      }
+      .lang-switch {
+        display: flex;
+        gap: 0.4em;
+        margin-bottom: 1.25em;
+      }
+      .lang-switch a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        min-width: 48px;
+        padding: 0 0.85em;
+        border: 1px solid #d7ebe0;
+        border-radius: 22px;
+        background: #eef7f1;
+        color: #124923;
+        font: 700 12px/1 "Segoe UI", sans-serif;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .lang-switch a:hover {
+        border-color: #b8dbc7;
+        background: rgb(27 111 52 / 0.12);
+      }
+      .lang-switch a[aria-selected="true"] {
+        border-color: transparent;
+        background: #124923;
+        color: #fff;
+      }
+      .lang-switch a:focus-visible {
+        outline: 2px solid #268041;
+        outline-offset: 2px;
+      }
+      .revised {
+        color: #444;
+        font-size: 0.95em;
+        margin-bottom: 1.25em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="lang-switch" role="listbox" aria-label="Language">
+      {
+        langs.map((l) => (
+          <a
+            href={`/${l}/private-policy`}
+            role="option"
+            aria-selected={l === lang}
+            hreflang={l}
+          >
+            {l.toUpperCase()}
+          </a>
+        ))
+      }
+    </div>
+
+    <article>
+      <h1>{doc.title}</h1>
+      <p class="revised">{doc.revised}</p>
+
+      {
+        doc.sections.map((section) => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.blocks.map((block) => {
+              if (block.type === "p" || block.type === "note") {
+                return <p>{block.text}</p>;
+              }
+              if (block.type === "ul") {
+                return (
+                  <ul>
+                    {block.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                );
+              }
+              return (
+                <table>
+                  <thead>
+                    <tr>
+                      {block.headers.map((header) => (
+                        <th>{header}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {block.rows.map((row) => (
+                      <tr>
+                        {row.map((cell) => (
+                          <td>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              );
+            })}
+          </section>
+        ))
+      }
+    </article>
+
+    <script is:inline>
+      (function () {
+        try {
+          var path = location.pathname.replace(/\/+$/, "") || "/";
+          sessionStorage.setItem("unemde-home", path);
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

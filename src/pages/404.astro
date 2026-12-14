@@ -1,17 +1,38 @@
----
-if (import.meta.env.DEV) {
-  return Astro.redirect("/private-policy");
-}
----
-
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0;url=/private-policy" />
-    <link rel="canonical" href="/private-policy" />
     <meta name="robots" content="noindex" />
     <title>UNEMDE</title>
-    <script is:inline>location.replace("/private-policy");</script>
+    <script is:inline>
+      (function () {
+        var raw = location.pathname || "/";
+        if (raw.length > 1 && /\/+$/.test(raw)) {
+          location.replace(raw.replace(/\/+$/, "") || "/");
+          return;
+        }
+
+        var home = "/ru/private-policy";
+        try {
+          var saved = (sessionStorage.getItem("unemde-home") || "").replace(/\/+$/, "");
+          if (
+            saved === "/ru/giveaway-rules" ||
+            saved === "/kk/giveaway-rules" ||
+            saved === "/en/giveaway-rules" ||
+            saved === "/ru/private-policy" ||
+            saved === "/kk/private-policy"
+          ) {
+            home = saved;
+          } else if (saved === "/giveaway-rules") {
+            home = "/ru/giveaway-rules";
+          } else if (saved === "/private-policy") {
+            home = "/ru/private-policy";
+          }
+        } catch (e) {}
+
+        if (raw === home) return;
+        location.replace(home);
+      })();
+    </script>
   </head>
   <body></body>
 </html>
